@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: yuanhang-shuati
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Render 免费版封禁出站 SMTP 25/465/587，先用开发模式让朋友能注册；
+      # 以后配置支持 2525 端口的邮箱服务后，把这里改为 "0"。
+      - key: EMAIL_DEV_MODE
+        value: "1"
